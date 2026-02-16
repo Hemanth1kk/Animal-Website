@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>5 Amazing Animals</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #1e272e;
+            text-align: center;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #2d3436;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .navbar a {
+            color: #00cec9;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #fdcb6e;
+        }
+
+        h1 {
+            margin: 30px 0;
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            background-color: #2d3436;
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(0, 206, 201, 0.6);
+        }
+
+        .card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            color: #fdcb6e;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            background-color: #00cec9;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #81ecec;
+        }
+
+        .fact {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #00cec9;
+            display: none;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* ABOUT SECTION STYLE */
+        #about {
+            text-align: justify;
+            width: 70%;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        #about ol {
+            padding-left: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('animals')">Animals</a>
+    <a onclick="showSection('about')">About</a>
+</div>
+
+<div id="home" class="section active">
+    <h1>🌍 5 Amazing Animals</h1>
+
+    <div class="container">
+
+        <div class="card">
+            <img src="images/lion.jpg">
+            <h3>Lion</h3>
+            <button onclick="showFact(this)">Fun Fact</button>
+            <div class="fact">Lions can roar up to 8 km away!</div>
+        </div>
+
+        <div class="card">
+            <img src="images/tiger.jpg">
+            <h3>Tiger</h3>
+            <button onclick="showFact(this)">Fun Fact</button>
+            <div class="fact">No two tigers have the same stripes.</div>
+        </div>
+
+        <div class="card">
+            <img src="images/elephant.jpg">
+            <h3>Elephant</h3>
+            <button onclick="showFact(this)">Fun Fact</button>
+            <div class="fact">Elephants recognize themselves in mirrors.</div>
+        </div>
+
+        <div class="card">
+            <img src="images/dog.jpg">
+            <h3>Dog</h3>
+            <button onclick="showFact(this)">Fun Fact</button>
+            <div class="fact">Dogs understand more than 250 words.</div>
+        </div>
+
+        <div class="card">
+            <img src="images/cat.jpg">
+            <h3>Cat</h3>
+            <button onclick="showFact(this)">Fun Fact</button>
+            <div class="fact">Cats sleep about 70% of their lives.</div>
+        </div>
+
+    </div>
+</div>
+
+<div id="animals" class="section">
+    <h1>Animal Names</h1>
+    <p>1. Lion</p>
+    <p>2. Tiger</p>
+    <p>3. Elephant</p>
+    <p>4. Dog</p>
+    <p>5. Cat</p>
+</div>
+
+<div id="about" class="section">
+    <h1>About Animals</h1>
+
+    <ol>
+        <li><b>Lion:</b> The lion is known as the king of the jungle and is one of the strongest big cats in the world.</li>
+        <li><b>Tiger:</b> The tiger is the largest wild cat species and is famous for its unique stripe patterns.</li>
+        <li><b>Elephant:</b> The elephant is the largest land animal and is known for its intelligence and memory.</li>
+        <li><b>Dog:</b> The dog is a loyal domestic animal and is often called man's best friend.</li>
+        <li><b>Cat:</b> The cat is a small, independent pet that is loved by people all around the world.</li>
+    </ol>
+</div>
+
+<script>
+function showFact(button) {
+    let fact = button.nextElementSibling;
+    fact.style.display = fact.style.display === "block" ? "none" : "block";
+}
+
+function showSection(sectionId) {
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
